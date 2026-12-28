@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Claude Watchdog — supervisor daemon, sleep inhibitor, and auto-resumer for Claude Code">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3fb950"/>
+      <stop offset="55%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#a371f7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="240" rx="14" fill="url(#bg)"/>
+  <rect x="1" y="1" width="898" height="238" rx="13" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Window chrome -->
+  <circle cx="32" cy="28" r="6" fill="#ff5f57"/>
+  <circle cx="52" cy="28" r="6" fill="#febc2e"/>
+  <circle cx="72" cy="28" r="6" fill="#28c840"/>
+  <text x="866" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8b949e">claude-watchdog · supervisor daemon</text>
+  <line x1="20" y1="48" x2="880" y2="48" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Left: Title & live heartbeat trace -->
+  <text x="36" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#3fb950">● INHIBITING idle:sleep</text>
+  <text x="36" y="132" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">claude-watchdog</text>
+  <text x="36" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#8b949e">Python 3.8+ · zero dependencies · Linux &amp; macOS</text>
+  <rect x="36" y="186" width="380" height="3" rx="1.5" fill="url(#accent)" opacity="0.85"/>
+  <text x="36" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8b949e">heartbeat → transcript tail → backoff → resume</text>
+
+  <!-- Right: Compact supervisor loop diagram -->
+  <g transform="translate(500, 68)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="0" y="0" width="364" height="148" rx="10" fill="#0b0f14" stroke="#30363d" stroke-width="1"/>
+    <text x="16" y="26" font-size="12" fill="#58a6ff">[INIT]     sleep inhibitor engaged</text>
+    <text x="16" y="50" font-size="12" fill="#3fb950">[HEARTBEAT] PID 48120 active · CPU 3.2% · MEM 0.4%</text>
+    <text x="16" y="74" font-size="12" fill="#d29922">[WARNING]  session exited — inspecting transcript</text>
+    <text x="16" y="98" font-size="12" fill="#a371f7">[WAIT]     429 / usage limit · backing off 300s</text>
+    <text x="16" y="122" font-size="12" fill="#3fb950">[RESTART]  claude --resume &lt;session-id&gt;</text>
+    <rect x="316" y="111" width="8" height="14" fill="#3fb950">
+      <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
