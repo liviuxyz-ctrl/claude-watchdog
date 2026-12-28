@@ -1,23 +1,27 @@
 <p align="center">
-  <img src="docs/hero-banner.svg" width="900" alt="claude-watchdog supervisor daemon banner showing sleep inhibition, heartbeat polling, transcript inspection, backoff, and resume">
+  <img src="docs/hero-banner.svg" width="900" alt="claude-watchdog supervisor lifecycle banner: Inhibit, Heartbeat, Transcript, Backoff, Resume">
 </p>
 
 <h1 align="center">claude-watchdog</h1>
 
-<p align="center"><strong>Zero-dependency supervisor daemon, sleep inhibitor, and auto-resumer for long-running Claude Code sessions.</strong></p>
+<p align="center"><strong>Keep long-running Claude Code sessions alive without manual babysitting.</strong></p>
+
+<p align="center">
+  <img src="docs/tech-stack.svg" width="420" alt="Python 3.8+, Zero dependencies, Linux and macOS">
+</p>
 
 <p align="center">
   <strong>Inhibit</strong> · Holds an OS sleep lock (<code>systemd-inhibit</code> / <code>caffeinate</code>) while your agent runs.<br>
-  <strong>Watch</strong> · Polls the Claude Code process and logs CPU, memory, and state heartbeats.<br>
-  <strong>Back off</strong> · Tails the session transcript for 429 and usage-limit signals before retrying.<br>
+  <strong>Heartbeat</strong> · Polls the Claude Code process and logs CPU, memory, and state metrics.<br>
+  <strong>Backoff</strong> · Tails the session transcript for 429 and usage-limit signals before retrying.<br>
   <strong>Resume</strong> · Relaunches exited sessions with <code>claude --resume</code> and your chosen subagent model.
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#how-it-works">How it works</a> ·
+  <a href="#how-it-works">Architecture</a> ·
   <a href="#cli-reference">CLI reference</a> ·
-  <a href="#safety-and-limitations">Safety &amp; limitations</a>
+  <a href="#safety-and-limitations">Safety &amp; limits</a>
 </p>
 
 ## Quick start
@@ -61,29 +65,9 @@ Requires Python 3.8+ (standard library only) and the `claude` CLI on `PATH`.
 
 ## How it works
 
-```text
-                    ┌───────────────────────────────────┐
-                    │          claude-watchdog          │
-                    │     (Supervisor loop / logger)    │
-                    └────────┬────────────────┬─────────┘
-                             │                │
-               blocks sleep  │                │ polls PID & relaunches
-                             ▼                ▼
-    ┌────────────────────────────────┐ ┌────────────────────────────────────────┐
-    │      OS Sleep Inhibitor        │ │          Claude Code Session           │
-    │  Linux: systemd-inhibit        │ │  claude --resume <session-id>          │
-    │  macOS: caffeinate -disu       │ │    --dangerously-skip-permissions      │
-    └────────────────────────────────┘ └───────────────────┬────────────────────┘
-                                                           │ tails last 50 lines
-                                                           ▼
-                                       ┌────────────────────────────────────────┐
-                                       │       Session Transcript (JSONL)       │
-                                       │  ~/.claude/projects/<slug>/<id>.jsonl  │
-                                       │  • 429 / rate-limit detection          │
-                                       │  • reset-time hint extraction          │
-                                       │  • 300 s backoff before resume         │
-                                       └────────────────────────────────────────┘
-```
+<p align="center">
+  <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="900" alt="claude-watchdog system architecture showing startup sleep inhibition and transcript resolution, 30-second heartbeat polling, and recovery with 300-second rate-limit backoff and auto-resume"></a>
+</p>
 
 | Component | Source | Behavior |
 | --- | --- | --- |
