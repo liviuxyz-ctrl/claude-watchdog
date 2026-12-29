@@ -1,94 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="224" viewBox="0 0 1000 224" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-  <title>claude-watchdog supervisor lifecycle</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="280" viewBox="0 0 1160 280" role="img" aria-label="claude-watchdog — autonomous supervisor daemon, sleep inhibitor, and auto-resumer for Claude Code">
+  <title>claude-watchdog — supervisor daemon for Claude Code</title>
   <defs>
-    <linearGradient id="surface" x2="1" y2=".5">
-      <stop stop-color="#081326" />
-      <stop offset=".52" stop-color="#07171f" />
-      <stop offset="1" stop-color="#11102b" />
+    <linearGradient id="chassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111315"/>
+      <stop offset="60%" stop-color="#16191d"/>
+      <stop offset="100%" stop-color="#1b1f24"/>
     </linearGradient>
-    <linearGradient id="sweep">
-      <stop stop-color="#6785ff" />
-      <stop offset=".24" stop-color="#36bbff" />
-      <stop offset=".46" stop-color="#2aecbe" />
-      <stop offset=".56" stop-color="#41ebc5" />
-      <stop offset=".76" stop-color="#45caff" />
-      <stop offset="1" stop-color="#b58afa" />
+    <linearGradient id="scopeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0d0f"/>
+      <stop offset="100%" stop-color="#101316"/>
     </linearGradient>
-    <linearGradient id="gem" x2=".8" y2="1">
-      <stop stop-color="#69ffe0" />
-      <stop offset=".96" stop-color="#06bf8b" />
-    </linearGradient>
-    <radialGradient id="halo">
-      <stop stop-color="#1bffcd" stop-opacity=".28" />
-      <stop offset="1" stop-color="#0eead2" stop-opacity="0" />
-    </radialGradient>
-    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#aac8fb" opacity=".19" />
+    <pattern id="scopeGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#222830" stroke-width="0.8"/>
     </pattern>
+    <linearGradient id="amberFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.15"/>
+    </linearGradient>
+    <clipPath id="outerClip">
+      <rect x="1" y="1" width="1158" height="278" rx="14"/>
+    </clipPath>
+    <style>
+      .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
   </defs>
-  <clipPath id="frame">
-    <rect x="1" y="1" width="998" height="222" rx="18" />
-  </clipPath>
-  <g clip-path="url(#frame)">
-    <rect width="1000" height="224" fill="url(#surface)" />
-    <rect width="1000" height="150" fill="url(#grid)" />
-    <ellipse cx="500" cy="78" rx="245" ry="125" fill="url(#halo)" />
-    <g fill="none" stroke="url(#sweep)">
-      <path d="M-30 32.0 C 92 144.0, 130 -61.0, 255 70.0 S 412 64.0, 500 78 S 637 168.0, 758 65.0 S 890 -39.0, 1030 136.0" stroke-width="1.9" opacity="0.280" />
-      <path d="M-30 35.8 C 92 138.4, 130 -53.9, 255 70.7 S 412 62.3, 500 78 S 637 159.4, 758 65.7 S 890 -31.2, 1030 130.6" stroke-width="1.05" opacity="0.336" />
-      <path d="M-30 39.6 C 92 132.8, 130 -46.8, 255 71.4 S 412 60.6, 500 78 S 637 150.8, 758 66.4 S 890 -23.4, 1030 125.1" stroke-width="1.05" opacity="0.392" />
-      <path d="M-30 43.4 C 92 127.2, 130 -39.6, 255 72.2 S 412 59.0, 500 78 S 637 142.2, 758 67.2 S 890 -15.6, 1030 119.7" stroke-width="1.05" opacity="0.446" />
-      <path d="M-30 47.2 C 92 121.6, 130 -32.5, 255 72.9 S 412 57.3, 500 78 S 637 133.6, 758 67.9 S 890 -7.8, 1030 114.2" stroke-width="1.05" opacity="0.497" />
-      <path d="M-30 51.0 C 92 116.0, 130 -25.4, 255 73.6 S 412 55.6, 500 78 S 637 125.0, 758 68.6 S 890 0.0, 1030 108.8" stroke-width="1.05" opacity="0.545" />
-      <path d="M-30 54.8 C 92 110.4, 130 -18.3, 255 74.3 S 412 53.9, 500 78 S 637 116.4, 758 69.3 S 890 7.8, 1030 103.4" stroke-width="1.9" opacity="0.588" />
-      <path d="M-30 58.6 C 92 104.8, 130 -11.2, 255 75.0 S 412 52.2, 500 78 S 637 107.8, 758 70.0 S 890 15.6, 1030 97.9" stroke-width="1.05" opacity="0.627" />
-      <path d="M-30 62.4 C 92 99.2, 130 -4.0, 255 75.8 S 412 50.6, 500 78 S 637 99.2, 758 70.8 S 890 23.4, 1030 92.5" stroke-width="1.05" opacity="0.660" />
-      <path d="M-30 66.2 C 92 93.6, 130 3.1, 255 76.5 S 412 48.9, 500 78 S 637 90.6, 758 71.5 S 890 31.2, 1030 87.0" stroke-width="1.05" opacity="0.687" />
-      <path d="M-30 70.0 C 92 88.0, 130 10.2, 255 77.2 S 412 47.2, 500 78 S 637 82.0, 758 72.2 S 890 39.0, 1030 81.6" stroke-width="1.05" opacity="0.708" />
-      <path d="M-30 73.8 C 92 82.4, 130 17.3, 255 77.9 S 412 45.5, 500 78 S 637 73.4, 758 72.9 S 890 46.8, 1030 76.2" stroke-width="1.05" opacity="0.722" />
-      <path d="M-30 77.6 C 92 76.8, 130 24.4, 255 78.6 S 412 43.8, 500 78 S 637 64.8, 758 73.6 S 890 54.6, 1030 70.7" stroke-width="1.9" opacity="0.729" />
-      <path d="M-30 81.4 C 92 71.2, 130 31.6, 255 79.4 S 412 42.2, 500 78 S 637 56.2, 758 74.4 S 890 62.4, 1030 65.3" stroke-width="1.05" opacity="0.729" />
-      <path d="M-30 85.2 C 92 65.6, 130 38.7, 255 80.1 S 412 40.5, 500 78 S 637 47.6, 758 75.1 S 890 70.2, 1030 59.8" stroke-width="1.05" opacity="0.722" />
-      <path d="M-30 89.0 C 92 60.0, 130 45.8, 255 80.8 S 412 38.8, 500 78 S 637 39.0, 758 75.8 S 890 78.0, 1030 54.4" stroke-width="1.05" opacity="0.708" />
-      <path d="M-30 92.8 C 92 54.4, 130 52.9, 255 81.5 S 412 37.1, 500 78 S 637 30.4, 758 76.5 S 890 85.8, 1030 49.0" stroke-width="1.05" opacity="0.687" />
-      <path d="M-30 96.6 C 92 48.8, 130 60.0, 255 82.2 S 412 35.4, 500 78 S 637 21.8, 758 77.2 S 890 93.6, 1030 43.5" stroke-width="1.05" opacity="0.660" />
-      <path d="M-30 100.4 C 92 43.2, 130 67.2, 255 83.0 S 412 33.8, 500 78 S 637 13.2, 758 78.0 S 890 101.4, 1030 38.1" stroke-width="1.9" opacity="0.627" />
-      <path d="M-30 104.2 C 92 37.6, 130 74.3, 255 83.7 S 412 32.1, 500 78 S 637 4.6, 758 78.7 S 890 109.2, 1030 32.6" stroke-width="1.05" opacity="0.588" />
-      <path d="M-30 108.0 C 92 32.0, 130 81.4, 255 84.4 S 412 30.4, 500 78 S 637 -4.0, 758 79.4 S 890 117.0, 1030 27.2" stroke-width="1.05" opacity="0.545" />
-      <path d="M-30 111.8 C 92 26.4, 130 88.5, 255 85.1 S 412 28.7, 500 78 S 637 -12.6, 758 80.1 S 890 124.8, 1030 21.8" stroke-width="1.05" opacity="0.497" />
-      <path d="M-30 115.6 C 92 20.8, 130 95.6, 255 85.8 S 412 27.0, 500 78 S 637 -21.2, 758 80.8 S 890 132.6, 1030 16.3" stroke-width="1.05" opacity="0.446" />
-      <path d="M-30 119.4 C 92 15.2, 130 102.8, 255 86.6 S 412 25.4, 500 78 S 637 -29.8, 758 81.6 S 890 140.4, 1030 10.9" stroke-width="1.05" opacity="0.392" />
-      <path d="M-30 123.2 C 92 9.6, 130 109.9, 255 87.3 S 412 23.7, 500 78 S 637 -38.4, 758 82.3 S 890 148.2, 1030 5.4" stroke-width="1.9" opacity="0.336" />
-      <path d="M-30 127.0 C 92 4.0, 130 117.0, 255 88.0 S 412 22.0, 500 78 S 637 -47.0, 758 83.0 S 890 156.0, 1030 0.0" stroke-width="1.05" opacity="0.280" />
+
+  <g clip-path="url(#outerClip)">
+    <rect width="1160" height="280" fill="url(#chassis)"/>
+
+    <!-- Subtle top industrial accent strip -->
+    <rect x="0" y="0" width="1160" height="3" fill="url(#amberFade)"/>
+
+    <!-- Left Editorial Identity -->
+    <g transform="translate(56, 0)">
+      <circle cx="5" cy="64" r="4.5" fill="#22c55e"/>
+      <circle cx="5" cy="64" r="9" fill="#22c55e" fill-opacity="0.18"/>
+      <text x="22" y="68" class="mono" font-size="12" font-weight="700" letter-spacing="1.8" fill="#f59e0b">PID SUPERVISOR · STDLIB ONLY · LINUX / MACOS</text>
+
+      <text x="-2" y="132" class="sans" font-size="56" font-weight="750" letter-spacing="-1.4" fill="#f8fafc">claude-<tspan fill="#f59e0b">watchdog</tspan></text>
+
+      <text x="0" y="170" class="sans" font-size="19" fill="#9ca3af">Sleep inhibition, 429 rate-limit backoff, and</text>
+      <text x="0" y="196" class="sans" font-size="19" fill="#9ca3af">automatic crash recovery for overnight sessions.</text>
+
+      <line x1="0" y1="220" x2="495" y2="220" stroke="#262c34" stroke-width="1"/>
+      <text x="0" y="246" class="mono" font-size="12.5" fill="#94a3b8">
+        <tspan fill="#22c55e">systemd-inhibit</tspan> · <tspan fill="#f59e0b">caffeinate</tspan> · <tspan fill="#e2e8f0">JSONL tail</tspan> · <tspan fill="#38bdf8">--resume</tspan>
+      </text>
     </g>
-    <!-- Centered Watchdog Shield + Heartbeat Emblem -->
-    <g transform="translate(444,21)">
-      <rect x="3" y="3" width="106" height="106" rx="28" fill="#0b1628" stroke="#38ecc0" stroke-width="2.6" />
-      <rect x="8" y="8" width="96" height="96" rx="24" fill="none" stroke="#2b997e" opacity=".34" />
-      <!-- Shield silhouette -->
-      <path d="M56 20 L80 29 V49 C80 63 69 72 56 77 C43 72 32 63 32 49 V29 Z" fill="#0f2538" stroke="url(#gem)" stroke-width="2.6" stroke-linejoin="round" />
-      <!-- Crisp ECG heartbeat pulse inside shield -->
-      <path d="M38 49 H46 L50 38 L56 60 L61 44 L65 49 H74" fill="none" stroke="#69ffe0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      <!-- Micro status bars matching chaptermind emblem footer -->
-      <rect x="24" y="84" width="26" height="7" rx="3.5" fill="#40c0ff" />
-      <rect x="54" y="84" width="17" height="7" rx="3.5" fill="#29e49d" />
-      <rect x="75" y="84" width="13" height="7" rx="3.5" fill="#ff985b" />
+
+    <!-- Right Recessed 3-Channel Hardware Telemetry Oscilloscope -->
+    <g transform="translate(604, 34)">
+      <rect width="516" height="212" rx="10" fill="url(#scopeBg)" stroke="#2c333d" stroke-width="1.4"/>
+      <rect x="1" y="1" width="514" height="210" rx="9" fill="url(#scopeGrid)" opacity="0.65"/>
+
+      <!-- Channel 1: HEARTBEAT (emerald ECG pulses every 30s) -->
+      <text x="16" y="26" class="mono" font-size="10.5" font-weight="700" fill="#22c55e">CH1  HEARTBEAT · 30s</text>
+      <text x="500" y="26" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">PID ALIVE</text>
+      <path d="M16 56 H86 L95 40 L103 68 L111 48 L118 56 H202 L211 40 L219 68 L227 48 L234 56 H318 L327 40 L335 68 L343 48 L350 56 H434 L443 40 L451 68 L459 48 L466 56 H500"
+            fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <line x1="14" y1="80" x2="502" y2="80" stroke="#1e242c" stroke-width="1"/>
+
+      <!-- Channel 2: RATE LIMIT BACKOFF & AUTO-RESUME (amber hold window + recovery spike) -->
+      <text x="16" y="102" class="mono" font-size="10.5" font-weight="700" fill="#f59e0b">CH2  TRANSCRIPT · 429 BACKOFF → RESUME</text>
+      <text x="500" y="102" text-anchor="end" class="mono" font-size="10.5" fill="#64748b">300s HOLD</text>
+      <!-- Highlighted 300s hold zone -->
+      <rect x="190" y="110" width="176" height="30" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.4" stroke-dasharray="4 3"/>
+      <text x="278" y="129" text-anchor="middle" class="mono" font-size="10" fill="#fbbf24">WAIT 300s (429)</text>
+      <path d="M16 128 H148 L156 140 H190 M366 128 H392 L402 110 L412 134 L420 124 H500"
+            fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Drop marker & resume marker -->
+      <circle cx="156" cy="140" r="3.5" fill="#ef4444"/>
+      <circle cx="402" cy="110" r="3.5" fill="#22c55e"/>
+
+      <line x1="14" y1="154" x2="502" y2="154" stroke="#1e242c" stroke-width="1"/>
+
+      <!-- Channel 3: SLEEP LOCK (solid high logic rail) -->
+      <text x="16" y="176" class="mono" font-size="10.5" font-weight="700" fill="#38bdf8">CH3  OS SLEEP LOCK</text>
+      <text x="500" y="176" text-anchor="end" class="mono" font-size="10.5" fill="#38bdf8">HELD (idle:sleep)</text>
+      <path d="M16 196 H34 V186 H482 V196 H500" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="34" y="186" width="448" height="10" fill="#38bdf8" fill-opacity="0.14"/>
     </g>
-    <!-- Bottom 5-stage supervisor lifecycle strip -->
-    <g font-size="24" font-weight="600" text-anchor="middle">
-      <rect x="28" y="161" width="171" height="8" rx="4" fill="#50c0ff" />
-      <text x="113.5" y="203" fill="#50c0ff">Inhibit</text>
-      <rect x="205" y="161" width="203" height="8" rx="4" fill="#3bda91" />
-      <text x="306.5" y="203" fill="#3bda91">Heartbeat</text>
-      <rect x="414" y="161" width="194" height="8" rx="4" fill="#43efd1" />
-      <text x="511" y="203" fill="#43efd1">Transcript</text>
-      <rect x="614" y="161" width="189" height="8" rx="4" fill="#9396ff" />
-      <text x="708.5" y="203" fill="#9396ff">Backoff</text>
-      <rect x="809" y="161" width="163" height="8" rx="4" fill="#faac70" />
-      <text x="890.5" y="203" fill="#faac70">Resume</text>
-    </g>
-    <path d="M500 143v34" stroke="white" stroke-width="3" />
-    <circle cx="500" cy="165" r="6.5" fill="#fff" stroke="#102333" stroke-width="2.5" />
   </g>
-  <rect x="1" y="1" width="998" height="222" rx="18" stroke="#233955" stroke-width="2" fill="none" />
+  <rect x="1" y="1" width="1158" height="278" rx="14" fill="none" stroke="#2c333d" stroke-width="1.5"/>
 </svg>

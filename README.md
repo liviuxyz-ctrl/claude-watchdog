@@ -1,28 +1,17 @@
 <p align="center">
-  <img src="docs/hero-banner.svg" width="900" alt="claude-watchdog supervisor lifecycle banner: Inhibit, Heartbeat, Transcript, Backoff, Resume">
-</p>
-
-<h1 align="center">claude-watchdog</h1>
-
-<p align="center"><strong>Keep long-running Claude Code sessions alive without manual babysitting.</strong></p>
-
-<p align="center">
-  <img src="docs/tech-stack.svg" width="420" alt="Python 3.8+, Zero dependencies, Linux and macOS">
-</p>
-
-<p align="center">
-  <strong>Inhibit</strong> · Holds an OS sleep lock (<code>systemd-inhibit</code> / <code>caffeinate</code>) while your agent runs.<br>
-  <strong>Heartbeat</strong> · Polls the Claude Code process and logs CPU, memory, and state metrics.<br>
-  <strong>Backoff</strong> · Tails the session transcript for 429 and usage-limit signals before retrying.<br>
-  <strong>Resume</strong> · Relaunches exited sessions with <code>claude --resume</code> and your chosen subagent model.
+  <img src="docs/hero-banner.svg" width="100%" alt="claude-watchdog — PID supervisor, sleep inhibitor, rate-limit backoff, and auto-resumer for Claude Code">
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#how-it-works">Architecture</a> ·
+  <a href="#how-it-works">Control loop</a> ·
   <a href="#cli-reference">CLI reference</a> ·
   <a href="#safety-and-limitations">Safety &amp; limits</a>
 </p>
+
+---
+
+`claude-watchdog` is a zero-dependency Python 3.8+ supervisor daemon for long-running and overnight [Claude Code](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code) sessions. It holds an OS sleep lock (`systemd-inhibit` / `caffeinate`), logs process heartbeats, backs off when the transcript reports a 429 or usage limit, and relaunches exited sessions automatically.
 
 ## Quick start
 
@@ -52,9 +41,7 @@ Requires Python 3.8+ (standard library only) and the `claude` CLI on `PATH`.
 3. Supervise an existing session by UUID:
 
    ```bash
-   claude-watchdog watch <session-id> \
-     --project-dir /path/to/project \
-     --model <subagent-model-id>
+   claude-watchdog watch <session-id>      --project-dir /path/to/project      --model <subagent-model-id>
    ```
 
 4. Stop running watchdogs when finished:
@@ -66,7 +53,7 @@ Requires Python 3.8+ (standard library only) and the `claude` CLI on `PATH`.
 ## How it works
 
 <p align="center">
-  <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="900" alt="claude-watchdog system architecture showing startup sleep inhibition and transcript resolution, 30-second heartbeat polling, and recovery with 300-second rate-limit backoff and auto-resume"></a>
+  <a href="docs/architecture.svg"><img src="docs/architecture.svg" width="100%" alt="claude-watchdog closed-loop supervisor state machine showing sleep inhibitor rail, 30-second PID probe, heartbeat logging, 50-line JSONL transcript tail, 300-second rate-limit backoff, and detached auto-resume"></a>
 </p>
 
 | Component | Source | Behavior |
